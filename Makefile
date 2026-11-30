@@ -2,6 +2,10 @@ PKG ?= ./...
 
 .PHONY: test test-v test-cover test-dir
 
+# Запус приложения
+start-app:
+	go run cmd/app/main.go
+
 # Запуск тестов по всему проекту (или по указанному PKG)
 test:
 	go test $(PKG)

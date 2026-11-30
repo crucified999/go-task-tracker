@@ -11,5 +11,6 @@ func main() {
 		panic(err)
 	}
 
-	fmt.Println("Уровень логирования: " + cfg.LogLevel)
+	fmt.Println("Уровень логирования: " + cfg.Logger.LogLevel)
+	fmt.Println("Тип логирования: " + cfg.Logger.LogType)
 }
