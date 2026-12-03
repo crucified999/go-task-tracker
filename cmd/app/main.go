@@ -1,8 +1,8 @@
 package main
 
 import (
-	"fmt"
 	"task-tracker/internal/config"
+	"task-tracker/internal/lib/logger"
 )
 
 func main() {
@@ -11,6 +11,8 @@ func main() {
 		panic(err)
 	}
 
-	fmt.Println("Уровень логирования: " + cfg.Logger.LogLevel)
-	fmt.Println("Тип логирования: " + cfg.Logger.LogType)
+	appLogger := logger.NewAppLogger(cfg.Logger.LogLevel, cfg.Logger.LogType)
+
+	appLogger.Info("Уровень логирования: " + string(cfg.Logger.LogLevel))
+	appLogger.Info("Тип логирования: " + string(cfg.Logger.LogType))
 }

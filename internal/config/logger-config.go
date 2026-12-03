@@ -3,13 +3,13 @@ package config
 import (
 	"fmt"
 	"task-tracker/internal/lib"
+	. "task-tracker/internal/lib/logger"
 )
 
 type loggerConfig struct {
 	LogLevel LogLevel
 	LogType  LogType
 }
-
 
 func newLoggerConfig(cfg map[string]string) (*loggerConfig, error) {
 	if err := validate(cfg); err != nil {
@@ -26,9 +26,9 @@ func validate(cfg map[string]string) (error) {
 	for k, v := range cfg {
 		switch (k) {
 		case LOG_LEVEL:
-			return lib.ValidateEnv(k, v, lib.OneOf(logLevels...))
+			return lib.ValidateEnv(k, v, lib.OneOf(LogLevels...))
 		case LOG_TYPE:
-			return lib.ValidateEnv(k, v, lib.OneOf(logTypes...))
+			return lib.ValidateEnv(k, v, lib.OneOf(LogTypes...))
 		default:
 			return nil
 		}

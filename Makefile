@@ -3,7 +3,7 @@ PKG ?= ./...
 .PHONY: test test-v test-cover test-dir
 
 # Запус приложения
-start-app:
+start:
 	go run cmd/app/main.go
 
 # Запуск тестов по всему проекту (или по указанному PKG)
